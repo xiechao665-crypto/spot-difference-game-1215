@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<meta name="description" content="Six hand-drawn scenes, each shown twice with a handful of quiet changes. Click every difference before the clock runs out.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div>
+      <h1 class="title">Twin Lanterns <span class="amp">·</span> Spot the Difference</h1>
+      <p class="tagline">Two pictures, a handful of quiet changes. Click every difference before the clock runs out.</p>
+    </div>
+    <div class="hud">
+      <div class="stat remaining"><span class="label">Remaining</span><span class="value" id="hud-remaining">8</span></div>
+      <div class="stat time" id="stat-time"><span class="label">Time</span><span class="value" id="hud-time">2:00</span></div>
+      <div class="stat"><span class="label">Score</span><span class="value" id="hud-score">0</span></div>
+      <div class="stat"><span class="label">Streak</span><span class="value" id="hud-streak">×0</span></div>
+    </div>
+  </header>
+
+  <div class="levelbar">
+    <span class="levelname" id="level-name">Level 1 · Harbor Dawn</span>
+    <span class="levelsub" id="level-sub"></span>
+    <nav class="dots" id="level-dots" aria-label="Choose a level"></nav>
+    <div class="controls">
+      <button class="action" id="btn-hint" type="button">Hint (3)</button>
+      <button class="action" id="btn-pause" type="button">Pause</button>
+      <button class="action" id="btn-restart" type="button">Restart</button>
+      <button class="action" id="btn-sound" type="button">Sound: on</button>
+    </div>
+  </div>
+
+  <main class="boards">
+    <figure class="board">
+      <figcaption><span>Original</span><span id="found-left">Found 0</span></figcaption>
+      <canvas class="picture" id="board-left" width="560" height="420"
+        aria-label="Original picture. Click a spot that differs from the right picture."></canvas>
+    </figure>
+    <figure class="board">
+      <figcaption><span>Changed</span><span id="found-right">Found 0</span></figcaption>
+      <canvas class="picture" id="board-right" width="560" height="420"
+        aria-label="Changed picture. Click a spot that differs from the left picture."></canvas>
+    </figure>
+  </main>
+
+  <div class="progresswrap">
+    <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+    <div id="message" role="status">Find every difference — click either picture.</div>
+  </div>
+
+  <footer class="help">
+    Click either picture to mark a difference · a wrong click costs 5 seconds ·
+    <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>1</kbd>–<kbd>6</kbd> choose level
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+    <h2 id="card-title">Twin Lanterns</h2>
+    <div class="stars" id="card-stars"></div>
+    <p id="card-body"></p>
+    <div class="bigscore" id="card-score"></div>
+    <div class="row" id="card-buttons"></div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<noscript><p style="text-align:center;font-size:18px">Twin Lanterns needs JavaScript to draw its two pictures.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
